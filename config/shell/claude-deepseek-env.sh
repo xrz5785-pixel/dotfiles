@@ -5,7 +5,7 @@
 # 备用通道：DeepSeek 直连（低延迟）
 #
 # 切换命令一览：
-#   claude-or       → 默认 DeepSeek V4 Pro + Qwen 3.7-Max
+#   claude-or       → 默认 DeepSeek V4 Pro
 #   claude-ds       → DeepSeek 直连（低延迟）
 #   claude-nemotron → NVIDIA Nemotron 3 全家桶（免费）
 #   claude-qwen     → Qwen 3.7-Max 全面接管（国产#1）
@@ -21,7 +21,7 @@ if [[ -n "${OPENROUTER_API_KEY:-}" ]]; then
   # Tier 模型映射
   export ANTHROPIC_MODEL="deepseek/deepseek-v4-pro"
   export ANTHROPIC_DEFAULT_OPUS_MODEL="deepseek/deepseek-v4-pro"
-  export ANTHROPIC_DEFAULT_SONNET_MODEL="qwen/qwen3.7-max"
+  export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek/deepseek-v4-pro"
   export ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek/deepseek-v4-flash"
   export CLAUDE_CODE_SUBAGENT_MODEL="deepseek/deepseek-v4-flash"
   export CLAUDE_CODE_EFFORT_LEVEL="max"
@@ -60,7 +60,7 @@ claude-qwen() {
   export ANTHROPIC_AUTH_TOKEN="$OPENROUTER_API_KEY"
   export ANTHROPIC_MODEL="qwen/qwen3.7-max"
   export ANTHROPIC_DEFAULT_OPUS_MODEL="qwen/qwen3.7-max"
-  export ANTHROPIC_DEFAULT_SONNET_MODEL="qwen/qwen3.7-max"
+  export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek/deepseek-v4-pro"
   export ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen/qwen3.7-max"
   export CLAUDE_CODE_SUBAGENT_MODEL="qwen/qwen3.7-max"
   export CLAUDE_CODE_EFFORT_LEVEL="max"
@@ -73,9 +73,9 @@ claude-or() {
   export ANTHROPIC_AUTH_TOKEN="$OPENROUTER_API_KEY"
   export ANTHROPIC_MODEL="deepseek/deepseek-v4-pro"
   export ANTHROPIC_DEFAULT_OPUS_MODEL="deepseek/deepseek-v4-pro"
-  export ANTHROPIC_DEFAULT_SONNET_MODEL="qwen/qwen3.7-max"
+  export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek/deepseek-v4-pro"
   export ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek/deepseek-v4-flash"
   export CLAUDE_CODE_SUBAGENT_MODEL="deepseek/deepseek-v4-flash"
   export CLAUDE_CODE_EFFORT_LEVEL="max"
-  echo "✅ Claude Code → DeepSeek + Qwen（OpenRouter 默认通道）"
+  echo "✅ Claude Code → DeepSeek V4 Pro（OpenRouter 默认通道）"
 }
